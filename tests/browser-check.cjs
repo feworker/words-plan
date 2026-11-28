@@ -19,7 +19,7 @@ const url=process.argv[2]||pathToFileURL(path.resolve(__dirname,'../index.html')
   });
   const started=Date.now();await page.goto(url,{waitUntil:'commit',timeout:120000});
   await page.locator('.home-setup').waitFor();const homeMs=Date.now()-started;
-  await page.waitForFunction(()=>HomeworkAudio.ready,{timeout:300000});
+  await page.waitForFunction(()=>HomeworkAudio.ready,null,{timeout:300000});
   await page.evaluate(()=>document.fonts.ready);
   const result=await page.evaluate(()=>({violations:window.cspViolations,workerAfterRender:window.workerAfterRender,fonts:[...document.fonts].map(f=>({family:f.family,status:f.status})),words:document.querySelector('vocab-app').pool().length}));
   assert.deepEqual(result.violations,[]);assert.deepEqual(errors,[]);
@@ -29,7 +29,7 @@ const url=process.argv[2]||pathToFileURL(path.resolve(__dirname,'../index.html')
   await page.getByRole('textbox',{name:'搜索词汇'}).fill('apple');
   await page.evaluate(()=>{window.audioStates=[];window.addEventListener('homework-audio-state',e=>window.audioStates.push(e.detail.status))});
   await page.getByRole('button',{name:'朗读 apple',exact:true}).click();
-  await page.waitForFunction(()=>window.audioStates.includes('playing')&&HomeworkAudio.status==='ready',{timeout:45000});
+  await page.waitForFunction(()=>window.audioStates.includes('playing')&&HomeworkAudio.status==='ready',null,{timeout:45000});
   assert.deepEqual(errors,[]);assert.deepEqual(await page.evaluate(()=>window.cspViolations),[]);
   // A failed module must keep a visible recovery control, not an empty screen.
   const broken=await browser.newPage();
