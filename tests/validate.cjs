@@ -1,4 +1,8 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),crypto=require('crypto');
+const template=fs.readFileSync(require('path').join(__dirname,'../vendor/template.html'),'utf8');
+assert(template.includes('font-src data:;'));
+assert(template.includes("connect-src 'none'"));
+assert(template.indexOf('id="boot"')<template.indexOf('id="tiny-voca-model"'));
 const P=require('path').join(__dirname,'../src');function tag(s,...v){const out=x=>x==null?'':Array.isArray(x)?x.map(out).join(''):typeof x==='object'&&x.__html!==undefined?x.__html:typeof x==='function'?'':String(x);return{__html:s.reduce((a,t,i)=>a+t+out(v[i]),'')}}
 const audio={ready:true,status:'ready',rate:'normal',stop(){},speak(){return Promise.resolve({})},setRate(r){this.rate=r},prepare(){return Promise.resolve()}};
 let store={};const c={console,crypto,Date,Math,Set,Map,JSON,Number,String,Object,Array,RegExp,URL,Blob,setTimeout,html:tag,nothing:'',HomeworkAudio:audio,localStorage:{getItem(k){return store[k]||null},setItem(k,v){store[k]=v}},document:{documentElement:{dataset:{},style:{}},getElementById(){return null}},customElements:{define(){}},LitElement:class{requestUpdate(){}connectedCallback(){}disconnectedCallback(){}},matchMedia(){return{matches:false}}};c.window={scrollTo(){},addEventListener(){},removeEventListener(){}};vm.createContext(c);for(const f of ['vocab_data.js','ipa_dict.js','vocab_app.js'])vm.runInContext(fs.readFileSync(P+'/'+f,'utf8').replace('<!--LIT_INLINE-->',''),c);

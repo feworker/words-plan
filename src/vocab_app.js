@@ -32,7 +32,8 @@ class VocabApp extends LitElement{
  this.marks=Object.fromEntries(Object.entries(parse(KEYS.marks,{})||{}).filter(([id,v])=>BY_ID[id]&&v&&typeof v.unknown==='boolean'&&Number.isFinite(v.last)));
  let s=parse(KEYS.exam,null);this.session=s&&this.validSession(s)?s:null;if(this.session)this.view=['intro','test','result','wrong','favs','library'].includes(this.session.page)?this.session.page:this.session.stage==='test'?'test':'result';this.onAudio=e=>{this.audio=e.detail;this.requestUpdate()};this.restoreTheme();}
  validSession(s){return ['test','result'].includes(s.stage)&&s.version===DATA.version&&Array.isArray(s.questions)&&s.questions.length>0&&s.questions.length<=40&&new Set(s.questions.map(q=>q.word)).size===s.questions.length&&s.questions.every(q=>BY_ID[q.word]&&dims(BY_ID[q.word]).includes(q.dim)&&q.key===qkey(BY_ID[q.word],q.dim)&&(q.dim==='spell'||Array.isArray(q.options)&&q.options.includes(q.answer)))&&s.answers&&typeof s.answers==='object'}
- connectedCallback(){super.connectedCallback();window.addEventListener('homework-audio-state',this.onAudio);document.getElementById('boot')?.remove();}
+ connectedCallback(){super.connectedCallback();window.addEventListener('homework-audio-state',this.onAudio);}
+ firstUpdated(){document.getElementById('boot')?.remove();requestAnimationFrame(()=>setTimeout(()=>HomeworkAudio.prepare().catch(()=>{}),0));}
  disconnectedCallback(){window.removeEventListener('homework-audio-state',this.onAudio);super.disconnectedCallback()}
  restoreTheme(){document.documentElement.dataset.theme=this.theme;document.documentElement.style.colorScheme=this.theme}
  toggleTheme(){this.theme=this.theme==='dark'?'light':'dark';write(KEYS.theme,this.theme);this.restoreTheme()}
