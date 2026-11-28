@@ -41,7 +41,7 @@ node tests/browser-check.cjs
 node tests/browser-check.cjs https://feworker.github.io/words-plan/
 ```
 
-可用 `PLAYWRIGHT_MODULE` 指定 Playwright 模块路径，`CHROME_PATH` 指定 Chrome 可执行文件。检查包含 CSP、内嵌字体、首页先于模型启动、实际单词播放和启动失败恢复。首次访问需下载约 11 MB 的单文件资源，下载时显示加载提示；模型在首页显示后于浏览器本地初始化。
+可用 `PLAYWRIGHT_MODULE` 指定 Playwright 模块路径，`CHROME_PATH` 指定 Chrome 可执行文件。检查包含 CSP、内嵌字体、首页先于模型启动、实际单词播放和启动失败恢复。首次访问需下载约 11 MB 的单文件资源；页面先显示，模型位于文件末尾，下载完成后在浏览器本地初始化。准备发音期间可以进行词义、拼写测试。
 
 ## 致谢与许可
 
